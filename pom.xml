@@ -15,6 +15,7 @@
     <description>Demo project for Spring Boot</description>
     <properties>
         <java.version>1.8</java.version>
+        <lombok.version>1.18.34</lombok.version>
     </properties>
     <dependencies>
 
@@ -25,6 +26,11 @@
 <!--            <version>2.1.4</version>-->
 <!--        </dependency>-->
 
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>21.0</version>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
@@ -132,6 +138,10 @@
             <artifactId>jol-core</artifactId>
             <version>0.16</version>
         </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+        </dependency>
 
     </dependencies>
 
@@ -141,6 +151,21 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>2.4.5</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <!-- 全局 settings.xml 的 jdk-21 profile 会把 release 强制为 21，这里锁定项目目标字节码 -->
+                    <release>8</release>
+                    <excludes>
+                        <!-- JDK 8 专属示例（sun.security.ec / sun.misc.VM 等内部 API），JDK 21 下无法编译 -->
+                        <exclude>com/wxj/jvm/chapter02/src/com/atguigu/java1/ClassLoaderTest1.java</exclude>
+                        <exclude>com/wxj/codebaselearn/jvm2cpu/DirectBufferMemoryDemo.java</exclude>
+                        <exclude>com/wxj/codebaselearn/ms/DirectBufferMemoryDemo.java</exclude>
+                        <exclude>com/wxj/jvm/chapter11/src/com/atguigu/java/MaxDirectMemorySizeTest.java</exclude>
+                    </excludes>
+                </configuration>
             </plugin>
         </plugins>
     </build>
