@@ -10,13 +10,30 @@ import java.util.Queue;
 
 public class Test {
 
+    class LinkedNode {
+        LinkedNode next;
+    }
+
+    public LinkedNode reserve(LinkedNode head) {
+        LinkedNode pre = null;
+        LinkedNode cur = head;
+
+        while(cur != null) {
+            LinkedNode nxt = cur.next;
+            cur.next = pre;
+            pre = cur;
+            cur = nxt;
+        }
+        return pre;
+    }
+
 
     public List<List<Integer>> sumThreeNum(int[] nums) {
         List<List<Integer>> res = new ArrayList<>();
         Arrays.sort(nums);
 
         int n = nums.length;
-
+  
         for (int i = 0; i < n - 2; i++) {
 
             if (nums[i] > 0) {
