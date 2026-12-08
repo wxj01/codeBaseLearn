@@ -1,12 +1,6 @@
 package com.wxj.codebaselearn.algorithm;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.Queue;
+import java.util.*;
 
 public class Test {
 
@@ -101,7 +95,7 @@ public class Test {
         //上下左右
         int[][] dirs = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
 
-        for (int i = 0; i < grid.length; i++) {
+        for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
 
                 if (grid[i][j] == '1') {
@@ -119,7 +113,7 @@ public class Test {
                             int nr = r + dir[0];
                             int nc = c + dir[1];
 
-                            if (nr > 0 && nr < rows && nc > 0 && nc < cols
+                            if (nr >= 0 && nr < rows && nc >= 0 && nc < cols
                               && grid[nr][nc] == '1') {
                                 grid[nr][nc] = '0';
                                 queue.offer(new int[]{nr, nc});

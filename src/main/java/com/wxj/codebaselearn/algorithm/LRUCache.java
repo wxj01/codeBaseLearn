@@ -1,6 +1,5 @@
 package com.wxj.codebaselearn.algorithm;
 
-import java.awt.*;
 import java.util.Hashtable;
 
 /**
@@ -27,13 +26,13 @@ public class LRUCache {
 
     private Hashtable<String,DLinkedNode> cache = new Hashtable<>();
     private int count;
-    private int capactiy;
+    private int capacity;
     private DLinkedNode head,tail;
 
 
-    public LRUCache(int capactiy){
+    public LRUCache(int capacity){
         this.count = 0;
-        this.capactiy = capactiy;
+        this.capacity = capacity;
 
         head = new DLinkedNode();
         tail = new DLinkedNode();
@@ -73,7 +72,7 @@ public class LRUCache {
 
             ++count;
 
-            if (count > capactiy){
+            if (count > capacity){
                 // pop the tail;
                 DLinkedNode tail = this.popTail();
                 this.cache.remove(tail.key);
@@ -81,7 +80,7 @@ public class LRUCache {
             }
 
         }else{
-            // update the vaule;
+            // update the value;
 
             node.value = value;
             this.moveToHead(node);
