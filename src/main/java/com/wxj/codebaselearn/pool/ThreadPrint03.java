@@ -12,8 +12,10 @@ public class ThreadPrint03 {
                 if (!flag && (num ==0 || ++num % 2 == 0)){
                     try{
                         Thread.sleep(100);
-                    }catch (Exception e){
-
+                    }catch (InterruptedException e){
+                        // 恢复中断位，由上层决定是否终止
+                        Thread.currentThread().interrupt();
+                        return;
                     }
 
                     System.out.println(num);
@@ -27,8 +29,10 @@ public class ThreadPrint03 {
                 if(flag && ++num % 2 == 1){
                     try{
                         Thread.sleep(100);
-                    }catch (Exception e){
-
+                    }catch (InterruptedException e){
+                        // 恢复中断位，由上层决定是否终止
+                        Thread.currentThread().interrupt();
+                        return;
                     }
 
                     System.out.println(num);

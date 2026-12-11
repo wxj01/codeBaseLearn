@@ -1,7 +1,7 @@
 package com.wxj.codebaselearn.test;
 
 import com.google.common.collect.Lists;
-import com.wxj.bean.Dog;
+import com.wxj.codebaselearn.bean.Dog;
 import org.junit.Test;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 

@@ -1,4 +1,4 @@
-package com.wxj.testSomthing;
+package com.wxj.codebaselearn.testsomething;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,13 +12,13 @@ import java.util.concurrent.*;
 /**
  * @author wxj
  * @version 1.0.0
- * @ClassName KIllDemo.java
+ * @ClassName KillDemo.java
  * @Description TODO 学习海哥视频
  *  用户请求过来了怎么进行合并，合并完后怎么通知用户
  * @createTime 2022年05月28日 17:26:00
  */
 @Slf4j
-public class KIllDemo {
+public class KillDemo {
 
     // 模拟数据库10条数据
     private  Integer stock = 10;
@@ -36,7 +36,7 @@ public class KIllDemo {
      */
     public static void main(String[] args) throws InterruptedException {
         ExecutorService executorService = Executors.newFixedThreadPool(10);
-        KIllDemo kIllDemo = new KIllDemo();
+        KillDemo kIllDemo = new KillDemo();
         kIllDemo.mergeJob();
 
         TimeUnit.MILLISECONDS.sleep(200);

@@ -1,4 +1,4 @@
-package com.wxj.bean;
+package com.wxj.codebaselearn.bean;
 
 import lombok.Data;
 

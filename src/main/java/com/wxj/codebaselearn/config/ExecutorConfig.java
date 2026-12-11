@@ -1,11 +1,11 @@
-package com.wxj.config;
+package com.wxj.codebaselearn.config;
 
 import com.wxj.codebaselearn.pool.sbpool.VisiableThreadPoolTaskExecutor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Configurable;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
@@ -19,7 +19,7 @@ import java.util.concurrent.ThreadPoolExecutor;
  * @date 2021/8/13 0013 10:49
  */
 
-@Configurable
+@Configuration
 @EnableAsync
 public class ExecutorConfig {
 

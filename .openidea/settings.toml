@@ -1,6 +1,0 @@
-[languages.java]
-jdk = 'D:\software\jdk1.8\OpenJDK8U-jdk_x64_windows_hotspot_8u512b09\jdk8u512-b09'
-languageLevel = "8"
-
-[languages.python]
-interpreter = "D:/software/Python/python.exe"

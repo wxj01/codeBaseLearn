@@ -1,4 +1,4 @@
-package com.wxj.sortorder;
+package com.wxj.codebaselearn.sortorder;
 
 import java.util.Arrays;
 
@@ -8,15 +8,15 @@ import java.util.Arrays;
  * @description: TODO 冒泡排序
  * @date 2021/6/22 0022 14:03
  */
-public class bubbleSort {
+public class BubbleSort {
 
     public static void main(String[] args) {
         int[] arr = {67,9,22,34,94,25,58};
-        bubbleSort(arr);
+        BubbleSort(arr);
         System.out.println(Arrays.toString(arr));
     }
 
-    public static int[] bubbleSort(int[] arr){
+    public static int[] BubbleSort(int[] arr){
         if(arr.length == 0){
             return arr;
         }

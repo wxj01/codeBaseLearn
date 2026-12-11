@@ -1,4 +1,4 @@
-package com.wxj.testSomthing;
+package com.wxj.codebaselearn.testsomething;
 
 import org.junit.Test;
 

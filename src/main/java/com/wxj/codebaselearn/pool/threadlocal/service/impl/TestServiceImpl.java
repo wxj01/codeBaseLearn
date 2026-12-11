@@ -1,7 +1,7 @@
 package com.wxj.codebaselearn.pool.threadlocal.service.impl;
 
 import com.wxj.codebaselearn.pool.threadlocal.service.TestService;
-import com.wxj.utils.ThreadLocalMarketContext;
+import com.wxj.codebaselearn.utils.ThreadLocalMarketContext;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.Map;

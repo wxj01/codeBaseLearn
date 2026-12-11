@@ -1,28 +1,33 @@
 server:
   port: 8888
 
-#spring:
-#  redis:
-#    url: 192.168.181.128:6379
-
-  rabbitmq:
+spring:
+  redis:
+    # 默认连本机 6379；需要时切换到远程
+    # url: redis://192.168.181.128:6379
     host: localhost
-    password: guest
-    username: guest
-    listener:
-      type: simple
-      simple:
-        default-requeue-rejected: false
-        acknowledge-mode: manual
+    port: 6379
+  # rabbitmq 配置：需先在 pom 中启用 spring-boot-starter-amqp，再取消以下注释
+#  rabbitmq:
+#    host: localhost
+#    password: guest
+#    username: guest
+#    listener:
+#      type: simple
+#      simple:
+#        default-requeue-rejected: false
+#        acknowledge-mode: manual
 
-# 异步线程配置
+# 异步线程配置（ExecutorConfig 中 @Value 按精确键名读取，键名勿改）
 async:
   executor:
     thread:
-      core_pool_size : 5   # 配置核心线程数
-      max_pool_size : 5    # 配置最大线程数
-      queue_capacity : 99999  # 配置队列大小
-      prefix : async-service- # 配置线程池中的线程的名称前缀
+      core_pool_size: 5       # 配置核心线程数
+      max_pool_size: 5        # 配置最大线程数
+      queue_capacity: 99999   # 配置队列大小
+      prefix: async-service-  # 配置线程池中的线程的名称前缀
 
 logging:
-  level: debug
+  level:
+    root: info
+    com.wxj: debug

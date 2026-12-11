@@ -1,7 +1,7 @@
 package com.wxj.codebaselearn.pool.threadlocal.thread;
 
 import com.wxj.codebaselearn.pool.threadlocal.service.TestService;
-import com.wxj.utils.ThreadLocalMarketContext;
+import com.wxj.codebaselearn.utils.ThreadLocalMarketContext;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

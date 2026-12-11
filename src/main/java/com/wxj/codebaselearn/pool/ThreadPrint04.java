@@ -35,8 +35,10 @@ public class ThreadPrint04 {
                     System.out.println(num);
                     ++num;
                     nextSemaphore.release();
-                }catch (Exception e){
-
+                }catch (InterruptedException e){
+                    // acquire 被中断：恢复中断位并退出，避免吞掉中断后死循环
+                    Thread.currentThread().interrupt();
+                    return;
                 }
             }
         }

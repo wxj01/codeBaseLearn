@@ -1,4 +1,4 @@
-package com.wxj.utils;
+package com.wxj.codebaselearn.utils;
 
 import org.springframework.core.NamedThreadLocal;
 

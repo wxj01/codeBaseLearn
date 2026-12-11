@@ -1,4 +1,4 @@
-package com.wxj.SecureRandom;
+package com.wxj.codebaselearn.security;
 
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
