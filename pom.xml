@@ -87,11 +87,11 @@
 <!--        </dependency>-->
 
 
-        <!-- 学习项目：main sourceset 中仍有约 20 个 JUnit4 的 Test* 类，
-             故 junit 需保持 compile scope；阶段二将其迁移至 src/test 后应改为 test scope -->
+        <!-- JUnit4：main sourceset 的 Test* 类已迁至 src/test（阶段二 C2），改回 test scope -->
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
+            <scope>test</scope>
         </dependency>
         <!-- Java对象内存布局查看工具-JOL -->
         <dependency>
@@ -116,10 +116,9 @@
                     <release>8</release>
                     <excludes>
                         <!-- JDK 8 专属示例（sun.security.ec / sun.misc.VM 等内部 API），JDK 21 下无法编译 -->
-                        <exclude>com/wxj/jvm/chapter02/src/com/atguigu/java1/ClassLoaderTest1.java</exclude>
+                        <exclude>com/wxj/codebaselearn/jvm/chapter02/java1/ClassLoaderTest1.java</exclude>
                         <exclude>com/wxj/codebaselearn/jvm2cpu/DirectBufferMemoryDemo.java</exclude>
-                        <exclude>com/wxj/codebaselearn/ms/DirectBufferMemoryDemo.java</exclude>
-                        <exclude>com/wxj/jvm/chapter11/src/com/atguigu/java/MaxDirectMemorySizeTest.java</exclude>
+                        <exclude>com/wxj/codebaselearn/jvm/chapter11/MaxDirectMemorySizeTest.java</exclude>
                     </excludes>
                 </configuration>
             </plugin>
